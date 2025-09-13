@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Nhà Hàng - Menu Món Ăn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <h1>Nhà Hàng Đặc Sản</h1>
+                </div>
+                <p class="subtitle">Chatbot hỗ trợ menu món ăn</p>
+            </div>
+        </header>
+
+        <!-- Chat Container -->
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="bot-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="bot-info">
+                    <h3>Chatbot Nhà Hàng</h3>
+                    <span class="status">Đang hoạt động</span>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Xin chào! Tôi là chatbot của nhà hàng. Tôi có thể giúp bạn tìm hiểu về menu món ăn của chúng tôi. Bạn muốn biết gì?</p>
+                        <span class="message-time">Bây giờ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="sendQuickMessage('món khai vị')">
+                    <i class="fas fa-leaf"></i>
+                    Khai vị
+                </button>
+                <button class="quick-btn" onclick="sendQuickMessage('món chính')">
+                    <i class="fas fa-drumstick-bite"></i>
+                    Món chính
+                </button>
+                <button class="quick-btn" onclick="sendQuickMessage('đồ uống')">
+                    <i class="fas fa-glass-cheers"></i>
+                    Đồ uống
+                </button>
+                <button class="quick-btn" onclick="sendQuickMessage('giá cả')">
+                    <i class="fas fa-tags"></i>
+                    Giá cả
+                </button>
+                <button class="quick-btn" onclick="sendQuickMessage('đặt bàn')">
+                    <i class="fas fa-calendar-check"></i>
+                    Đặt bàn
+                </button>
+                <button class="quick-btn" onclick="sendQuickMessage('khuyến mãi')">
+                    <i class="fas fa-gift"></i>
+                    Khuyến mãi
+                </button>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input-container">
+                <div class="chat-input">
+                    <input type="text" id="messageInput" placeholder="Nhập câu hỏi của bạn..." maxlength="500">
+                    <button id="sendButton" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Nhà Hàng Đặc Sản. Chatbot hỗ trợ menu món ăn.</p>
+                <div class="footer-links">
+                    <span>Địa chỉ: 123 Đường Lê Lợi, Quận 1, TP.HCM</span>
+                    <span>Hotline: 0901 234 567</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
